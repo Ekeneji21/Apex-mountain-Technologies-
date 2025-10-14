@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Mountain Technologies - Software Engineering Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #0033a0;
+            --secondary-blue: #1a4fc4;
+            --accent-gold: #ffd700;
+            --dark-blue: #001f6d;
+            --light-blue: #e6f0ff;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 3D Elements */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-left: 10px;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-blue);
+        }
+        
+        .active {
+            color: var(--accent-gold) !important;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.9) 0%, rgba(26, 79, 196, 0.8) 100%), url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 L1000,100 L0,100 Z" fill="white" opacity="0.1"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background-color: #e6c200;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-blue);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            color: white;
+        }
+        
+        .service-card:hover .service-content h3,
+        .service-card:hover .service-content p {
+            color: white;
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            font-size: 2.5rem;
+            padding: 30px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        .service-content {
+            padding: 30px;
+            position: relative;
+        }
+        
+        .service-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            transition: color 0.5s ease;
+        }
+        
+        .service-content p {
+            color: #666;
+            transition: color 0.5s ease;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        .team-member {
+            background: linear-gradient(135deg, #0033a0 80%, #fff 20%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 51, 160, 0.18);
+            text-align: center;
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 2px solid #ffd700;
+            position: relative;
+        }
+        .team-member:hover {
+            transform: scale(1.05) translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 51, 160, 0.28);
+            border-color: #ffd700;
+        }
+        
+        .member-image {
+            height: 120px;
+            background: linear-gradient(135deg, #0033a0 90%, #fff 10%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffd700;
+            font-size: 2.2rem;
+            border-bottom: 2px solid #ffd700;
+            clip-path: ellipse(90% 80% at 50% 50%);
+        }
+        
+        .member-info {
+            padding: 15px 10px;
+        }
+        
+        .member-info h3 {
+            color: #fff;
+            margin-bottom: 2px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px #0033a0, 0 0px 2px #ffd700;
+        }
+        
+        .member-info p {
+            color: #0033a0;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            font-weight: 500;
+            background: #fff;
+            border-radius: 6px;
+            padding: 2px 8px;
+            display: inline-block;
+            box-shadow: 0 1px 4px #0033a022;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details i {
+            margin-right: 15px;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 51, 160, 0.1);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 70px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent-gold);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-column ul li a i {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent-gold);
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        /* 3D Background Elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.1);
+            z-index: -1;
+        }
+        
+        .bg-element-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .bg-element-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 10%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Elements -->
+    <div class="bg-element bg-element-1"></div>
+    <div class="bg-element bg-element-2"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-mountain"></i></span>
+                <h1>Apex Mountain Technologies</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page-content active-page">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <h2>Reaching New Heights in Software Innovation</h2>
+                <p>We provide cutting-edge software development services tailored to the unique needs of Zimbabwean enterprises, helping them thrive in the digital age.</p>
+                <a href="#" class="btn floating" data-page="services">Explore Our Services</a>
+            </div>
+        </div>
+
+        <!-- Services Preview -->
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Expertise</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card card-3d">
+                        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="service-content">
+                            <h3>Custom Software Development</h3>
+                            <p>We build bespoke software solutions designed specifically for your business needs and challenges.</p>
+                        </div>
+                    </div>
+                    <div class="service-card card-3d">
+                        <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="service-content">
+                            <h3>Mobile App Development</h3>
+                            <p>Create powerful mobile applications for iOS and Android to reach your customers anywhere.</p>
+                        </div>
+                    </div>
+                    <div class="service-card card-3d">
+                        <div class="service-icon"><i class="fas fa-globe"></i></div>
+                        <div class="service-content">
+                            <h3>Web Development</h3>
+                            <p>Professional websites and web applications that deliver exceptional user experiences.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card card-3d">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="service-content">
+                        <h3>Custom Software Development</h3>
+                        <p>We specialize in creating tailored software solutions that address the specific challenges faced by Zimbabwean businesses. Our team works closely with you to understand your requirements and deliver robust, scalable applications.</p>
+                    </div>
+                </div>
+                <div class="service-card card-3d">
+                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="service-content">
+                        <h3>Mobile App Development</h3>
+                        <p>From concept to deployment, we create intuitive and powerful mobile applications for both iOS and Android platforms, helping you connect with your customers on the devices they use most.</p>
+                    </div>
+                </div>
+                <div class="service-card card-3d">
+                    <div class="service-icon"><i class="fas fa-globe"></i></div>
+                    <div class="service-content">
+                        <h3>Web Development</h3>
+                        <p>Our web development services include everything from responsive corporate websites to complex web applications, all designed with the Zimbabwean market in mind.</p>
+                    </div>
+                </div>
+                <div class="service-card card-3d">
+                    <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                    <div class="service-content">
+                        <h3>IT Consulting</h3>
+                        <p>We provide expert advice on technology strategy, digital transformation, and software architecture to help your business make informed technology decisions.</p>
+                    </div>
+                </div>
+                <div class="service-card card-3d">
+                    <div class="service-icon"><i class="fas fa-cloud"></i></div>
+                    <div class="service-content">
+                        <h3>Cloud Solutions</h3>
+                        <p>We help businesses migrate to and optimize cloud infrastructure, ensuring scalability, security, and cost-effectiveness for your operations.</p>
+                    </div>
+                </div>
+                <div class="service-card card-3d">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="service-content">
+                        <h3>Cybersecurity</h3>
+                        <p>Protect your digital assets with our comprehensive cybersecurity services, including vulnerability assessments, penetration testing, and security implementation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Scaling New Heights in Technology</h3>
+                    <p>Apex Mountain Technologies was founded with a vision to elevate Zimbabwean businesses through innovative software solutions. Our team of skilled engineers combines local understanding with global technical expertise to deliver solutions that drive growth and innovation.</p>
+                    <p>We believe in the potential of Zimbabwean enterprises to compete on the global stage, and we're committed to providing the technological tools needed to make that happen.</p>
+                    <p>Our approach is centered on understanding the unique challenges and opportunities within the Zimbabwean market, allowing us to create software solutions that are not only technically excellent but also contextually appropriate.</p>
+                    <a href="#" class="btn" data-page="contact">Get In Touch</a>
+                </div>
+                <div class="about-image">
+                    <div style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; padding: 40px;">
+                        <i class="fas fa-users fa-3x" style="margin-bottom: 20px;"></i>
+                        <p>Apex Mountain Team</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div style="margin-top: 100px;">
+                <div class="section-title">
+                    <h2>Our Team</h2>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member card-3d">
+                        <div class="member-image"><img src="img/ekeneji.jpg" alt="Ekeneji Tanaka Gomo" style="width:100%;height:100%;object-fit:cover;"></div>
+                        <div class="member-info">
+                            <h3>Ekeneji Tanaka Gomo</h3>
+                            <p>Lead & Founder</p>
+                        </div>
+                    </div>
+                    <div class="team-member card-3d">
+                        <div class="member-image"><img src="img/tinayeishe.jpg" alt="Tinayeishe Bright Toga" style="width:100%;height:100%;object-fit:cover;"></div>
+                        <div class="member-info">
+                            <h3>Tinayeishe Bright Toga</h3>
+                            <p>Member</p>
+                        </div>
+                    </div>
+                    <div class="team-member card-3d">
+                        <div class="member-image"><img src="img/desmond.jpg" alt="Desmond Kwaramba" style="width:100%;height:100%;object-fit:cover;"></div>
+                        <div class="member-info">
+                            <h3>Desmond Kwaramba</h3>
+                            <p>Member</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Harare, Zimbabwe</p>
+                        <p><i class="fas fa-phone"></i> <strong>Phone:</strong> 0783031650</p>
+                        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> ApexMountainTechnologies@gmail.com</p>
+                        <p><i class="fas fa-clock"></i> <strong>Business Hours:</strong> Mon - Fri: 8:00 AM - 5:00 PM</p>
+                    </div>
+                    <div class="map-placeholder" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 15px; color: white; flex-direction: column;">
+                        <i class="fas fa-map-marked-alt fa-2x" style="margin-bottom: 15px;"></i>
+                        <p>Our Location in Harare</p>
+                    </div>
+                </div>
+                <div class="contact-form card-3d">
+                    <h3 style="color: var(--primary-blue); margin-bottom: 25px;">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Apex Mountain Technologies</h3>
+                    <p>Reaching new heights in software innovation for Zimbabwean businesses since 2020.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#" data-page="about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#" data-page="contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Custom Software</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mobile Apps</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Web Development</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> IT Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="https://facebook.com/company"><i class="fab fa-facebook-f"></i> Company Facebook</a></li>
+                        <li><a href="https://twitter.com/company"><i class="fab fa-twitter"></i> Company Twitter</a></li>
+                        <li><a href="https://linkedin.com/company/company"><i class="fab fa-linkedin-in"></i> Company LinkedIn</a></li>
+                        <li><a href="https://instagram.com/company"><i class="fab fa-instagram"></i> Company Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Apex Mountain Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple page navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and pages
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    pages.forEach(page => page.classList.remove('active-page'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show the corresponding page
+                    const pageId = this.getAttribute('data-page');
+                    document.getElementById(pageId).classList.add('active-page');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Handle button navigation
+            const buttons = document.querySelectorAll('.btn[data-page]');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and pages
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    pages.forEach(page => page.classList.remove('active-page'));
+                    
+                    // Add active class to corresponding nav link
+                    const pageId = this.getAttribute('data-page');
+                    document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+                    
+                    // Show the corresponding page
+                    document.getElementById(pageId).classList.add('active-page');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Handle form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    this.reset();
+                });
+            }
+            
+            // Add floating animation to service cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = `${entry.target.dataset.delay || 0}ms`;
+                        entry.target.classList.add('floating');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.card-3d').forEach((card, index) => {
+                card.dataset.delay = index * 100;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
